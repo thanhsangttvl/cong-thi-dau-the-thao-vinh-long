@@ -177,9 +177,9 @@
 
       <div id="url-config-box" class="info-panel warn">
         <b>⚠️ Chưa gắn Link Web App Google Apps Script!</b><br>
-        Dán link <code>https://script.google.com/macros/s/.../exec</code> của bạn vào ô dưới để dùng thử ngay (và dán cố định vào dòng <code>DEFAULT_WEB_APP_URL</code> trong file <code>index.html</code> trên GitHub để tất cả các đoàn đều vào được):
+        Dán link <code>https://script.google.com/macros/s/AKfycbxvS-CG-mv2qfXzWCumH6k1cb6UhoPMoNzsmKg_-7mPVz1UsIFKo9mOZxYiy-fHlFGbsQ/exec</code> của bạn vào ô dưới để dùng thử ngay (và dán cố định vào dòng <code>DEFAULT_WEB_APP_URL</code> trong file <code>index.html</code> trên GitHub để tất cả các đoàn đều vào được):
         <div class="url-row">
-          <input id="custom-gas-url-inp" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+          <input id="custom-gas-url-inp" type="url" placeholder="https://script.google.com/macros/s/AKfycbxvS-CG-mv2qfXzWCumH6k1cb6UhoPMoNzsmKg_-7mPVz1UsIFKo9mOZxYiy-fHlFGbsQ/exec">
           <button id="btn-save-gas-url" type="button">💾 Lưu &amp; Mở</button>
         </div>
       </div>
@@ -208,7 +208,7 @@
     let deferredInstallPrompt = null;
 
     function getActiveWebAppUrl() {
-      if (DEFAULT_WEB_APP_URL && DEFAULT_WEB_APP_URL.indexOf("https://script.google.com/") === 0) {
+      if (DEFAULT_WEB_APP_URL && DEFAULT_WEB_APP_URL.indexOf("https://script.google.com/macros/s/AKfycbxvS-CG-mv2qfXzWCumH6k1cb6UhoPMoNzsmKg_-7mPVz1UsIFKo9mOZxYiy-fHlFGbsQ/exec") === 0) {
         return DEFAULT_WEB_APP_URL.trim();
       }
       try {
