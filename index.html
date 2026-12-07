@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes, viewport-fit=cover">
+  <title>Cổng Thông Tin Chính Thức — Thể Dục Thể Thao Tỉnh Vĩnh Long 2026</title>
+
+  <!-- Chuẩn PWA để Ghim App ra màn hình chính trên Android, iPhone/iPad & Máy tính -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#004d40">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Thể Thao VL">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <style>
+    * { box-sizing: border-box; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; min-height: 100vh;
+      background: linear-gradient(145deg, #ecfdf5 0%, #f0f9ff 55%, #fefce8 100%);
+      color: #0f172a;
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+    .portal-wrap {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px 14px;
+    }
+    .portal-card {
+      width: 100%; max-width: 560px;
+      background: #ffffff;
+      border-radius: 22px;
+      box-shadow: 0 18px 45px rgba(0, 77, 64, 0.14);
+      border: 1.5px solid #d1fae5;
+      padding: 28px 24px 24px;
+      text-align: center;
+    }
+    .logo-ring {
+      width: 126px; height: 126px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 4px;
+      background: #ffffff;
+      box-shadow: 0 6px 22px rgba(4, 120, 87, 0.18);
+      border: 3px solid #d1fae5;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-ring img {
+      width: 100%; height: 100%; object-fit: contain; border-radius: 50%; display: block;
+    }
+    .pill-badge {
+      display: inline-block;
+      background: #ecfdf5; color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 5px 16px; border-radius: 99px;
+      font-size: 12px; font-weight: 900; letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      color: #004d40;
+      font-size: 24px; font-weight: 900; line-height: 1.25;
+      text-transform: uppercase;
+    }
+    .sub-desc {
+      margin: 0 0 20px;
+      color: #475569; font-size: 13.5px; font-weight: 600; line-height: 1.45;
+    }
+    .btn-stack { display: flex; flex-direction: column; gap: 11px; }
+    .btn-main {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 14px 16px;
+      border-radius: 12px; border: none; cursor: pointer;
+      font-size: 15px; font-weight: 900; text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      touch-action: manipulation;
+    }
+    .btn-main:active { transform: scale(0.985); }
+    .btn-public {
+      background: linear-gradient(90deg, #047857, #0f766e);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(4, 120, 87, 0.28);
+    }
+    .btn-admin {
+      background: linear-gradient(90deg, #1d4ed8, #1e40af);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.24);
+    }
+    .btn-install {
+      background: linear-gradient(90deg, #d97706, #b45309);
+      color: #ffffff;
+      border: 2px solid #fde68a;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.26);
+    }
+    .guide-box {
+      display: none;
+      margin-top: 12px; text-align: left;
+      background: #f8fafc; border: 1.5px solid #cbd5e1;
+      border-radius: 12px; padding: 12px 14px;
+      font-size: 13px; color: #1e293b; line-height: 1.55;
+    }
+    .guide-box b { color: #065f46; }
+    .footer-note {
+      margin-top: 16px; font-size: 11.5px; color: #64748b; font-weight: 600;
+    }
+
+    /* Chế độ nhúng toàn màn hình khi bấm mở hệ thống bên trong App */
+    #app-frame-wrap {
+      display: none; position: fixed; inset: 0; width: 100%; height: 100%;
+      background: #f0fdf4; z-index: 9999;
+    }
+    #app-frame {
+      width: 100%; height: 100%; border: none; display: block;
+    }
+
+    @media (max-height: 540px) and (orientation: landscape) {
+      .portal-wrap { padding: 8px 12px; }
+      .portal-card { max-width: 720px; padding: 14px 18px; }
+      .logo-ring { width: 76px; height: 76px; margin-bottom: 8px; }
+      h1 { font-size: 18px; }
+      .sub-desc { margin-bottom: 12px; font-size: 12px; }
+      .btn-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .btn-install { grid-column: 1 / -1; }
+      .btn-main { padding: 10px 12px; font-size: 13.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="portal-screen" class="portal-wrap">
+    <div class="portal-card">
+      <div class="logo-ring">
+        <img src="icon-192.png" alt="Logo Thể Dục Thể Thao Tỉnh Vĩnh Long 2026" onerror="this.src='icon.svg'">
+      </div>
+      <div class="pill-badge">CỔNG THÔNG TIN CHÍNH THỨC</div>
+      <h1>Thể Dục Thể Thao<br>Tỉnh Vĩnh Long 2026</h1>
+      <p class="sub-desc">Hệ thống Đăng ký thi đấu, Bốc thăm, Lịch thi đấu &amp; Tổng sắp Huy chương trực tuyến</p>
+
+      <div class="btn-stack">
+        <button type="button" class="btn-main btn-public" onclick="openSportSystem('PUBLIC')">
+          🏟️ VÀO CỔNG ĐĂNG KÝ &amp; TRA CỨU LỊCH THI ĐẤU
+        </button>
+        <button type="button" class="btn-main btn-admin" onclick="openSportSystem('ADMIN')">
+          🔐 VÀO HỆ THỐNG QUẢN TRỊ &amp; ĐIỀU HÀNH GIẢI
+        </button>
+        <button id="btn-install-pwa" type="button" class="btn-main btn-install" onclick="handlePinAppClick()">
+          📲 GHIM BIỂU TƯỢNG APP RA MÀN HÌNH CHÍNH
+        </button>
+      </div>
+
+      <div id="pwa-guide-box" class="guide-box"></div>
+      <div class="footer-note">Trung tâm Huấn luyện và Thi đấu Thể thao tỉnh Vĩnh Long</div>
+    </div>
+  </div>
+
+  <div id="app-frame-wrap">
+    <iframe id="app-frame" allow="fullscreen; clipboard-read; clipboard-write" allowfullscreen></iframe>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 👉 CHỈ CẦN DÁN ĐÚNG 1 LINK WEB APP GOOGLE APPS SCRIPT CỦA BẠN VÀO ĐÂY:
+    //    (Lấy từ mục Triển khai -> Quản lý các lượt triển khai -> URL ứng dụng web)
+    // =========================================================================
+    const WEB_APP_URL = "DAN_LINK_WEB_APP_GOOGLE_SCRIPT_CUA_BAN_VAO_DAY";
+
+    // Đăng ký Service Worker chuẩn PWA
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./sw.js").catch(function() {});
+      });
+    }
+
+    // Bắt sự kiện cài đặt App 1 chạm trên Android Chrome / Windows / Mac Edge & Chrome
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById("btn-install-pwa");
+
+    window.addEventListener("beforeinstallprompt", function(e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installBtn) {
+        installBtn.innerHTML = "⚡ CÀI ĐẶT APP RA MÀN HÌNH CHÍNH (1 CHẠM)";
+      }
+    });
+
+    window.addEventListener("appinstalled", function() {
+      deferredInstallPrompt = null;
+      if (installBtn) {
+        installBtn.innerHTML = "✅ ĐÃ GHIM APP RA MÀN HÌNH CHÍNH";
+        installBtn.style.background = "#16a34a";
+      }
+    });
+
+    function handlePinAppClick() {
+      // Nếu trình duyệt hỗ trợ hộp thoại cài đặt trực tiếp -> bật ngay lập tức!
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(function(choice) {
+          if (choice && choice.outcome === "accepted") {
+            deferredInstallPrompt = null;
+          }
+        });
+        return;
+      }
+
+      // Nếu đang dùng iPhone/iPad Safari hoặc trình duyệt chưa bật prompt -> hiện hướng dẫn ngắn đúng thiết bị
+      const box = document.getElementById("pwa-guide-box");
+      if (!box) return;
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+
+      if (isIOS) {
+        box.innerHTML =
+          "<b>🍎 Cách ghim App trên iPhone / iPad (Safari):</b><br>" +
+          "1. Bấm biểu tượng <b>Chia sẻ (ô vuông có mũi tên ⬆️)</b> ở thanh dưới cùng Safari.<br>" +
+          "2. Kéo xuống chọn <b>➕ Thêm vào Màn hình chính (Add to Home Screen)</b>.<br>" +
+          "3. Bấm <b>Thêm</b> ➜ Logo <b>Thể Thao VL</b> xuất hiện ngay ngoài màn hình chính!";
+      } else if (isAndroid) {
+        box.innerHTML =
+          "<b>🤖 Cách ghim App trên điện thoại Android (Chrome):</b><br>" +
+          "1. Bấm dấu <b>⋮ (3 chấm góc trên bên phải)</b> của trình duyệt Chrome.<br>" +
+          "2. Chọn <b>📲 Thêm vào Màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.<br>" +
+          "3. Bấm <b>Cài đặt / Thêm</b> ➜ Mở như 1 App chỉ với 1 chạm!";
+      } else {
+        box.innerHTML =
+          "<b>💻 Cách ghim App ra Desktop (Chrome / Edge):</b><br>" +
+          "1. Nhìn cuối thanh địa chỉ phía trên bên phải có biểu tượng <b>Cài đặt (màn hình có mũi tên ⬇️)</b> ➜ bấm <b>Cài đặt</b>.<br>" +
+          "2. Hoặc bấm dấu <b>⋮</b> ➜ <b>Lưu và chia sẻ</b> ➜ <b>Cài đặt ứng dụng / Tạo lối tắt</b>.";
+      }
+      box.style.display = (box.style.display === "block") ? "none" : "block";
+    }
+
+    function openSportSystem(mode) {
+      if (!WEB_APP_URL || WEB_APP_URL.indexOf("https://script.google.com/") !== 0) {
+        alert("⚠️ Bạn chưa dán link Web App Google Apps Script vào dòng WEB_APP_URL trong file index.html!
+
+Mở file index.html trên GitHub, thay dòng DAN_LINK_WEB_APP_GOOGLE_SCRIPT_CUA_BAN_VAO_DAY bằng link https://script.google.com/macros/s/.../exec của bạn rồi bấm Commit.");
+        return;
+      }
+      const sep = WEB_APP_URL.indexOf("?") === -1 ? "?" : "&";
+      const targetUrl = (mode === "ADMIN")
+        ? (WEB_APP_URL + sep + "page=admin&direct=1")
+        : (WEB_APP_URL + sep + "direct=1");
+
+      const frameWrap = document.getElementById("app-frame-wrap");
+      const frame = document.getElementById("app-frame");
+      const portal = document.getElementById("portal-screen");
+      if (frame && frameWrap && portal) {
+        frame.src = targetUrl;
+        portal.style.display = "none";
+        frameWrap.style.display = "block";
+      } else {
+        window.location.href = targetUrl;
+      }
+    }
+  </script>
+</body>
+</html>
